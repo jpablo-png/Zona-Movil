@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "vite",
     "start": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run check && node --test tests/*.test.js",
+    "check": "node --check server.js && node --check database.js && node --check seed.js && node --check migrar-productos.js && node --check tests/orders.test.js && node --check tests/migration.test.js && node --check tests/sku.test.js && node --check scripts/write-frontend-config.js && node --check vite.config.js && node --check validators.js && node --check tests/validators.test.js && node --check scripts/migrate-sqlite-to-supabase.js && node --check scripts/test-supabase-connection.js",
+    "build:frontend": "node scripts/write-frontend-config.js && vite build",
+    "preview:frontend": "vite preview --config vite.config.js",
+    "migrate:supabase": "node scripts/migrate-sqlite-to-supabase.js",
+    "migrate:supabase:apply": "node scripts/migrate-sqlite-to-supabase.js --apply",
+    "test:supabase": "node scripts/test-supabase-connection.js",
+    "seed": "node seed.js"
   },
   "repository": {
     "type": "git",
@@ -21,6 +28,7 @@
   },
   "homepage": "https://github.com/jpablo-png/Zona-Movil#readme",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
