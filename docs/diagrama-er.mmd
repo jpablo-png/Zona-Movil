@@ -1,0 +1,58 @@
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : realiza
+    ORDERS ||--|{ ORDER_ITEMS : contiene
+    PRODUCTS ||--o{ ORDER_ITEMS : identifica
+    PRODUCTS ||--|| INVENTORY : controla
+    ORDERS ||--o{ PAYMENTS : recibe
+    ORDERS ||--o{ NOTIFICATIONS : genera
+
+    CUSTOMERS {
+        int id PK
+        string name
+        string phone UK
+        string email UK
+        string address
+        string password_hash
+    }
+    PRODUCTS {
+        int id PK
+        string name
+        int price
+        string image
+    }
+    INVENTORY {
+        int product_id PK,FK
+        int stock
+    }
+    ORDERS {
+        int id PK
+        int customer_id FK
+        string status
+        int total_amount DERIVED
+        datetime created_at
+    }
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        string product_name
+        int quantity
+        int unit_price
+    }
+    PAYMENTS {
+        int id PK
+        int order_id FK
+        string method
+        string reference
+        int amount
+        string status
+    }
+
+    NOTIFICATIONS {
+        int id PK
+        int order_id FK
+        string type
+        string message
+        datetime read_at
+        datetime created_at
+    }
